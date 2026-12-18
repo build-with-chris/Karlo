@@ -2,9 +2,10 @@
 
 import { motion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
+import SiteCredit from "@/components/SiteCredit";
 
 export default function SiteFooter() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -38,6 +39,12 @@ export default function SiteFooter() {
             </a>
           </nav>
         </motion.div>
+
+        {/* Wer die Seite gebaut hat. Eigene Zeile unter den Pflichtlinks,
+            damit der Hinweis nicht neben Impressum und Datenschutz untergeht. */}
+        <div className="border-t border-earth-200 py-6 flex justify-center md:justify-start">
+          <SiteCredit lang={language} />
+        </div>
       </div>
     </footer>
   );
